@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 JavaScript Tasks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00d9ff;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        .task {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 15px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .task:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .task h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+            font-size: 14px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 10px;
+        }
+        .task-number {
+            display: inline-block;
+            background: #0066cc;
+            color: #ffffff;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 25px;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        input[type="text"], input[type="password"], input[type="email"], input[type="number"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #333;
+            font-size: 14px;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 15px rgba(0, 102, 204, 0.2);
+        }
+        input::placeholder, textarea::placeholder {
+            color: #999;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: #ffffff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.3);
+        }
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        .output {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 14px;
+            min-height: 30px;
+            color: #333;
+        }
+        .error {
+            color: #ff6b6b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .success {
+            color: #51cf66;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .warning {
+            color: #ffd43b;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        .helper-text {
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        .password-strength {
+            height: 5px;
+            border-radius: 5px;
+            margin-top: 5px;
+            transition: all 0.3s;
+        }
+        .strength-weak { background: #ff6b6b; width: 33%; }
+        .strength-medium { background: #ffd43b; width: 66%; }
+        .strength-strong { background: #51cf66; width: 100%; }
+        .invalid-input {
+            border-color: #ff6b6b !important;
+            box-shadow: 0 0 10px rgba(255, 107, 107, 0.3) !important;
+        }
+        .valid-input {
+            border-color: #51cf66 !important;
+            box-shadow: 0 0 10px rgba(81, 207, 102, 0.3) !important;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+        .preview-image {
+            max-width: 100%;
+            max-height: 150px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        .list-item {
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+        .highlight {
+            background: #ffd43b;
+            color: #1a1a2e;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        .online { background: #51cf66; }
+        .offline { background: #ff6b6b; }
+        .tooltip-container {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip {
+            position: absolute;
+            background: #333;
+            color: #fff;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            display: none;
+            z-index: 100;
+        }
+        .tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 5px solid transparent;
+            border-top-color: #333;
+        }
+        .scroll-section {
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        .active-section {
+            background: rgba(0, 217, 255, 0.2) !important;
+            border: 1px solid #00d9ff;
+        }
+        .suggestion-list {
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+            display: none;
+        }
+        .suggestion-item {
+            padding: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .suggestion-item:hover {
+            background: rgba(0, 217, 255, 0.2);
+        }
+        .loading {
+            display: none;
+            color: #00d9ff;
+        }
+        .loading::after {
+            content: '';
+            animation: dots 1.5s infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+        .pressed {
+            background: linear-gradient(135deg, #ff6b6b, #cc0000) !important;
+            transform: scale(0.9) !important;
+        }
+        .calc-result {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+        #scrollPercentage {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        #mousePosition {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+        #onlineStatus {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="scrollPercentage">Scroll: 0%</div>
+    <div id="mousePosition">X: 0, Y: 0</div>
+    <div id="onlineStatus"><span class="status-indicator online"></span>Online</div>
+
+    <div class="container">
+        <!-- Task 1: Character Count -->
+        <div class="task">
+            <h3><span class="task-number">1</span>Character Count in Real Time</h3>
+            <input type="text" id="charCountInput" placeholder="Type something...">
+            <div class="output">Characters: <span id="charCount">0</span></div>
+        </div>
+
+        <!-- Task 2: Border Color Change While Typing -->
+        <div class="task">
+            <h3><span class="task-number">2</span>Border Color Change While Typing</h3>
+            <input type="text" id="borderColorInput" placeholder="Type to change border color...">
+            <div class="output">Border changes to green while typing</div>
+        </div>
+
+        <!-- Task 3: Live Text Preview -->
+        <div class="task">
+            <h3><span class="task-number">3</span>Live Text Preview</h3>
+            <input type="text" id="previewInput" placeholder="Type to see preview...">
+            <div class="output" id="textPreview">Your text will appear here...</div>
+        </div>
+
+        <!-- Task 4: Remaining Characters in Textarea -->
+        <div class="task">
+            <h3><span class="task-number">4</span>Remaining Characters (Max 150)</h3>
+            <textarea id="remainingCharsTextarea" placeholder="Type here..." maxlength="150"></textarea>
+            <div class="output">Remaining: <span id="remainingChars">150</span> characters</div>
+        </div>
+
+        <!-- Task 5: Error on Empty Input -->
+        <div class="task">
+            <h3><span class="task-number">5</span>Error When Input Empty</h3>
+            <input type="text" id="emptyErrorInput" placeholder="Type something, then clear it...">
+            <div class="error" id="emptyError" style="display: none;">This field cannot be empty!</div>
+        </div>
+
+        <!-- Task 6: Enable Submit When All Fields Filled -->
+        <div class="task">
+            <h3><span class="task-number">6</span>Enable Submit When Fields Filled</h3>
+            <input type="text" id="field1" placeholder="Name *" class="required-field">
+            <input type="email" id="field2" placeholder="Email *" class="required-field">
+            <input type="text" id="field3" placeholder="Phone *" class="required-field">
+            <button id="submitBtn" disabled>Submit</button>
+        </div>
+
+        <!-- Task 7: Mouse X and Y Position -->
+        <div class="task">
+            <h3><span class="task-number">7</span>Mouse Position (See Bottom Right)</h3>
+            <div class="output">Move your mouse anywhere on the page to see coordinates</div>
+        </div>
+
+        <!-- Task 8: Background Color on Scroll -->
+        <div class="task" id="scrollColorSection">
+            <h3><span class="task-number">8</span>Background Color on Scroll</h3>
+            <div class="output">Scroll the page to see background color change</div>
+        </div>
+
+        <!-- Task 9: Highlight Invalid Input -->
+        <div class="task">
+            <h3><span class="task-number">9</span>Highlight Invalid Email</h3>
+            <input type="email" id="emailValidation" placeholder="Enter email address...">
+            <div class="output" id="emailStatus">Enter a valid email</div>
+        </div>
+
+        <!-- Task 10: Password Strength -->
+        <div class="task">
+            <h3><span class="task-number">10</span>Password Strength Indicator</h3>
+            <input type="password" id="passwordStrength" placeholder="Enter password...">
+            <div class="password-strength" id="strengthBar"></div>
+            <div class="output" id="strengthText">Enter password to check strength</div>
+        </div>
+
+        <!-- Task 11: Counter Every Second -->
+        <div class="task">
+            <h3><span class="task-number">11</span>Counter Every Second</h3>
+            <div class="output" style="font-size: 24px;">Counter: <span id="counter">0</span></div>
+            <button id="startCounter">Start</button>
+            <button id="stopCounter">Stop</button>
+            <button id="resetCounter">Reset</button>
+        </div>
+
+        <!-- Task 12: Live Clock -->
+        <div class="task">
+            <h3><span class="task-number">12</span>Live Clock</h3>
+            <div class="output" style="font-size: 24px;" id="liveClock">00:00:00</div>
+        </div>
+
+        <!-- Task 13: Text Color Based on Length -->
+        <div class="task">
+            <h3><span class="task-number">13</span>Text Color Based on Length</h3>
+            <input type="text" id="colorLengthInput" placeholder="Type to change color...">
+            <div class="output" id="colorLengthOutput">Color changes with text length</div>
+        </div>
+
+        <!-- Task 14: Live Word Count -->
+        <div class="task">
+            <h3><span class="task-number">14</span>Live Word Count</h3>
+            <textarea id="wordCountTextarea" placeholder="Type words here..."></textarea>
+            <div class="output">Words: <span id="wordCount">0</span></div>
+        </div>
+
+        <!-- Task 15: Caps Lock Warning -->
+        <div class="task">
+            <h3><span class="task-number">15</span>Caps Lock Warning</h3>
+            <input type="password" id="capsLockInput" placeholder="Type here...">
+            <div class="warning" id="capsLockWarning" style="display: none;">⚠️ Caps Lock is ON!</div>
+        </div>
+
+        <!-- Task 16: Auto Uppercase -->
+        <div class="task">
+            <h3><span class="task-number">16</span>Auto Convert to Uppercase</h3>
+            <input type="text" id="uppercaseInput" placeholder="Type in lowercase...">
+        </div>
+
+        <!-- Task 17: Helper Text on Focus -->
+        <div class="task">
+            <h3><span class="task-number">17</span>Helper Text on Focus</h3>
+            <input type="text" id="helperInput" placeholder="Click to see helper...">
+            <div class="helper-text" id="helperText">Enter at least 5 characters for a valid input</div>
+        </div>
+
+        <!-- Task 18: Range Slider Value -->
+        <div class="task">
+            <h3><span class="task-number">18</span>Range Slider Value</h3>
+            <input type="range" id="rangeSlider" min="0" max="100" value="50">
+            <div class="output">Value: <span id="sliderValue">50</span></div>
+        </div>
+
+        <!-- Task 19: Button Style While Pressed -->
+        <div class="task">
+            <h3><span class="task-number">19</span>Button Style While Pressed</h3>
+            <button id="pressButton">Hold Me Down!</button>
+            <div class="output" id="pressStatus">Button not pressed</div>
+        </div>
+
+        <!-- Task 20: Loading Message -->
+        <div class="task">
+            <h3><span class="task-number">20</span>Loading Message While Processing</h3>
+            <input type="text" id="loadingInput" placeholder="Type and wait...">
+            <button id="processBtn">Process</button>
+            <div class="loading" id="loadingMessage">Processing</div>
+            <div class="output" id="processResult"></div>
+        </div>
+
+        <!-- Task 21: Success Message After Valid Input -->
+        <div class="task">
+            <h3><span class="task-number">21</span>Success Message on Valid Input</h3>
+            <input type="text" id="successInput" placeholder="Enter 5+ characters...">
+            <div class="success" id="successMessage" style="display: none;">✓ Valid input!</div>
+        </div>
+
+        <!-- Task 22: Highlight Matching Text -->
+        <div class="task">
+            <h3><span class="task-number">22</span>Highlight Matching Text</h3>
+            <input type="text" id="searchHighlight" placeholder="Search...">
+            <div class="output" id="searchContent">Apple, Banana, Cherry, Date, Elderberry, Fig, Grape</div>
+        </div>
+
+        <!-- Task 23: Disable Button on Limit -->
+        <div class="task">
+            <h3><span class="task-number">23</span>Disable Button When Limit Exceeded (Max 20)</h3>
+            <input type="text" id="limitInput" placeholder="Type here...">
+            <button id="limitButton">Submit</button>
+            <div class="output">Characters: <span id="limitCount">0</span>/20</div>
+        </div>
+
+        <!-- Task 24: Dynamic Page Title -->
+        <div class="task">
+            <h3><span class="task-number">24</span>Dynamic Page Title</h3>
+            <input type="text" id="titleInput" placeholder="Change page title...">
+            <div class="output">Check the browser tab title!</div>
+        </div>
+
+        <!-- Task 25: Message When User Stops Typing -->
+        <div class="task">
+            <h3><span class="task-number">25</span>Detect When User Stops Typing</h3>
+            <input type="text" id="stopTypingInput" placeholder="Type something...">
+            <div class="output" id="typingStatus">Start typing...</div>
+        </div>
+
+        <!-- Task 26: Live Form Validation -->
+        <div class="task">
+            <h3><span class="task-number">26</span>Live Form Validation</h3>
+            <input type="text" id="validateName" placeholder="Name (min 3 chars)">
+            <input type="email" id="validateEmail" placeholder="Email">
+            <input type="password" id="validatePassword" placeholder="Password (min 6 chars)">
+            <div class="output" id="formValidationStatus">Fill all fields correctly</div>
+        </div>
+
+        <!-- Task 27: Image Preview Before Upload -->
+        <div class="task">
+            <h3><span class="task-number">27</span>Image Preview Before Upload</h3>
+            <input type="file" id="imageUpload" accept="image/*">
+            <img id="imagePreview" class="preview-image" alt="Preview">
+        </div>
+
+        <!-- Task 28: Filter List Dynamically -->
+        <div class="task">
+            <h3><span class="task-number">28</span>Filter List Dynamically</h3>
+            <input type="text" id="filterInput" placeholder="Filter items...">
+            <div id="filterList">
+                <div class="list-item">JavaScript</div>
+                <div class="list-item">Python</div>
+                <div class="list-item">Java</div>
+                <div class="list-item">C++</div>
+                <div class="list-item">Ruby</div>
+                <div class="list-item">Go</div>
+            </div>
+        </div>
+
+        <!-- Task 29: Auto Save Input -->
+        <div class="task">
+            <h3><span class="task-number">29</span>Auto Save While Typing</h3>
+            <input type="text" id="autoSaveInput" placeholder="Type to auto-save...">
+            <div class="output" id="autoSaveStatus">Data will be saved automatically</div>
+        </div>
+
+        <!-- Task 30: Restore Saved Values -->
+        <div class="task">
+            <h3><span class="task-number">30</span>Restore Saved Values on Reload</h3>
+            <input type="text" id="persistInput" placeholder="Type and reload page...">
+            <div class="output">Your input is saved in localStorage</div>
+        </div>
+
+        <!-- Task 31: Online/Offline Status -->
+        <div class="task">
+            <h3><span class="task-number">31</span>Online/Offline Status (See Top Left)</h3>
+            <div class="output">Disconnect/reconnect internet to see status change</div>
+        </div>
+
+        <!-- Task 32: Checkbox UI Update -->
+        <div class="task">
+            <h3><span class="task-number">32</span>Checkbox UI Update</h3>
+            <label><input type="checkbox" id="darkModeCheck"> Enable Dark Mode</label><br>
+            <label><input type="checkbox" id="notifyCheck"> Enable Notifications</label><br>
+            <label><input type="checkbox" id="soundCheck"> Enable Sound</label>
+            <div class="output" id="checkboxStatus">No options selected</div>
+        </div>
+
+        <!-- Task 33: Confirmation When All Valid -->
+        <div class="task">
+            <h3><span class="task-number">33</span>Confirmation When All Fields Valid</h3>
+            <input type="text" id="confirmName" placeholder="Name">
+            <input type="email" id="confirmEmail" placeholder="Email">
+            <input type="tel" id="confirmPhone" placeholder="Phone (10 digits)">
+            <div class="output" id="confirmStatus">Fill all fields correctly</div>
+        </div>
+
+        <!-- Task 34: Time Spent on Page -->
+        <div class="task">
+            <h3><span class="task-number">34</span>Time Spent on Page</h3>
+            <div class="output" style="font-size: 18px;">Time: <span id="timeSpent">0</span> seconds</div>
+        </div>
+
+        <!-- Task 35: Typing Speed -->
+        <div class="task">
+            <h3><span class="task-number">35</span>Real-Time Typing Speed</h3>
+            <input type="text" id="typingSpeedInput" placeholder="Start typing...">
+            <div class="output">Speed: <span id="typingSpeed">0</span> chars/sec</div>
+        </div>
+
+        <!-- Task 36: Dynamic Layout Based on Window Size -->
+        <div class="task">
+            <h3><span class="task-number">36</span>Window Size Display</h3>
+            <div class="output" id="windowSize">Resize window to see changes</div>
+        </div>
+
+        <!-- Task 37: Scroll Percentage -->
+        <div class="task">
+            <h3><span class="task-number">37</span>Scroll Percentage (See Top Right)</h3>
+            <div class="output">Scroll the page to see percentage</div>
+        </div>
+
+        <!-- Task 38: Highlight Active Section on Scroll -->
+        <div class="task" id="section38">
+            <h3><span class="task-number">38</span>Active Section Highlight</h3>
+            <div class="scroll-section" id="scrollSection1">Section 1</div>
+            <div class="scroll-section" id="scrollSection2">Section 2</div>
+            <div class="scroll-section" id="scrollSection3">Section 3</div>
+        </div>
+
+        <!-- Task 39: Disable Fields Based on Selection -->
+        <div class="task">
+            <h3><span class="task-number">39</span>Disable Fields Based on Selection</h3>
+            <select id="contactMethod">
+                <option value="">Select contact method</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="both">Both</option>
+            </select>
+            <input type="email" id="contactEmail" placeholder="Email" disabled>
+            <input type="tel" id="contactPhone" placeholder="Phone" disabled>
+        </div>
+
+        <!-- Task 40: Tooltip on Hover -->
+        <div class="task">
+            <h3><span class="task-number">40</span>Tooltip on Hover</h3>
+            <div class="tooltip-container">
+                <button class="tooltip-btn" data-tooltip="This is a save button">Save</button>
+                <span class="tooltip">This is a save button</span>
+            </div>
+            <div class="tooltip-container">
+                <button class="tooltip-btn" data-tooltip="This will delete the item">Delete</button>
+                <span class="tooltip">This will delete the item</span>
+            </div>
+            <div class="tooltip-container">
+                <button class="tooltip-btn" data-tooltip="Edit the current item">Edit</button>
+                <span class="tooltip">Edit the current item</span>
+            </div>
+        </div>
+
+        <!-- Task 41: Update Multiple Elements with One Event -->
+        <div class="task">
+            <h3><span class="task-number">41</span>Update Multiple Elements</h3>
+            <input type="text" id="multiUpdateInput" placeholder="Type something...">
+            <div class="output">Text: <span id="multiText">-</span></div>
+            <div class="output">Length: <span id="multiLength">0</span></div>
+            <div class="output">Uppercase: <span id="multiUpper">-</span></div>
+            <div class="output">Reversed: <span id="multiReverse">-</span></div>
+        </div>
+
+        <!-- Task 42: Countdown Timer -->
+        <div class="task">
+            <h3><span class="task-number">42</span>Countdown Timer</h3>
+            <input type="number" id="countdownMinutes" placeholder="Minutes" min="0" max="60" value="1">
+            <button id="startCountdown">Start Countdown</button>
+            <div class="output" style="font-size: 24px;" id="countdownDisplay">00:00</div>
+        </div>
+
+        <!-- Task 43: Dynamic Suggestions -->
+        <div class="task">
+            <h3><span class="task-number">43</span>Dynamic Suggestions</h3>
+            <input type="text" id="suggestionInput" placeholder="Type a fruit name...">
+            <div class="suggestion-list" id="suggestionList"></div>
+        </div>
+
+        <!-- Task 44: Highlight Invalid Inputs Instantly -->
+        <div class="task">
+            <h3><span class="task-number">44</span>Highlight Invalid Inputs</h3>
+            <input type="text" id="instantName" placeholder="Name (letters only)">
+            <input type="text" id="instantAge" placeholder="Age (numbers only)">
+            <input type="text" id="instantZip" placeholder="Zip (5 digits)">
+        </div>
+
+        <!-- Task 45: Real-Time Calculator -->
+        <div class="task">
+            <h3><span class="task-number">45</span>Real-Time Calculator</h3>
+            <input type="number" id="calcNum1" placeholder="Number 1" value="0">
+            <select id="calcOperator">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+            </select>
+            <input type="number" id="calcNum2" placeholder="Number 2" value="0">
+            <div class="output">Result: <span class="calc-result" id="calcResult">0</span></div>
+        </div>
+
+        <!-- Task 46: Lock Submit While Processing -->
+        <div class="task">
+            <h3><span class="task-number">46</span>Lock Submit While Processing</h3>
+            <input type="text" id="lockInput" placeholder="Enter data...">
+            <button id="lockSubmitBtn">Submit</button>
+            <div class="output" id="lockStatus">Ready to submit</div>
+        </div>
+
+        <!-- Task 47: Last Activity Time -->
+        <div class="task">
+            <h3><span class="task-number">47</span>Last Activity Time</h3>
+            <div class="output">Last activity: <span id="lastActivity">Just now</span></div>
+            <div class="output">Interact with the page to update</div>
+        </div>
+
+        <!-- Task 48: Tab Visibility Change -->
+        <div class="task">
+            <h3><span class="task-number">48</span>Tab Visibility Detection</h3>
+            <div class="output" id="tabStatus">Tab is visible</div>
+            <div class="output">Switch tabs to see change</div>
+        </div>
+
+        <!-- Task 49: Unsaved Data Warning -->
+        <div class="task">
+            <h3><span class="task-number">49</span>Unsaved Data Warning</h3>
+            <input type="text" id="unsavedInput" placeholder="Type and try to leave...">
+            <div class="output" id="unsavedStatus">No unsaved changes</div>
+        </div>
+
+        <!-- Task 50: Multiple UI Elements React to One Action -->
+        <div class="task">
+            <h3><span class="task-number">50</span>Theme Changer (Multiple Elements React)</h3>
+            <select id="themeSelector">
+                <option value="default">Default Theme</option>
+                <option value="warm">Warm Theme</option>
+                <option value="cool">Cool Theme</option>
+                <option value="nature">Nature Theme</option>
+            </select>
+            <div class="output" id="themePreview" style="padding: 20px; text-align: center;">
+                Theme Preview Area
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Task 1: Character Count
+        document.getElementById('charCountInput').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+
+        // Task 2: Border Color While Typing
+        const borderInput = document.getElementById('borderColorInput');
+        let borderTimeout;
+        borderInput.addEventListener('input', function() {
+            this.style.borderColor = '#51cf66';
+            clearTimeout(borderTimeout);
+            borderTimeout = setTimeout(() => {
+                this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            }, 1000);
+        });
+
+        // Task 3: Live Text Preview
+        document.getElementById('previewInput').addEventListener('input', function() {
+            const preview = document.getElementById('textPreview');
+            preview.textContent = this.value || 'Your text will appear here...';
+        });
+
+        // Task 4: Remaining Characters
+        document.getElementById('remainingCharsTextarea').addEventListener('input', function() {
+            const remaining = 150 - this.value.length;
+            document.getElementById('remainingChars').textContent = remaining;
+        });
+
+        // Task 5: Error on Empty
+        const emptyInput = document.getElementById('emptyErrorInput');
+        emptyInput.addEventListener('input', function() {
+            const error = document.getElementById('emptyError');
+            if (this.value.length === 0) {
+                error.style.display = 'block';
+            } else {
+                error.style.display = 'none';
+            }
+        });
+
+        // Task 6: Enable Submit When All Filled
+        const requiredFields = document.querySelectorAll('.required-field');
+        const submitBtn = document.getElementById('submitBtn');
+        requiredFields.forEach(field => {
+            field.addEventListener('input', function() {
+                const allFilled = Array.from(requiredFields).every(f => f.value.trim() !== '');
+                submitBtn.disabled = !allFilled;
+            });
+        });
+
+        // Task 7: Mouse Position
+        document.addEventListener('mousemove', function(e) {
+            document.getElementById('mousePosition').textContent = `X: ${e.clientX}, Y: ${e.clientY}`;
+        });
+
+        // Task 8: Background Color on Scroll
+        window.addEventListener('scroll', function() {
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            const hue = Math.floor(scrollPercent * 360);
+            document.getElementById('scrollColorSection').style.background = `hsla(${hue}, 70%, 50%, 0.3)`;
+        });
+
+        // Task 9: Highlight Invalid Email
+        document.getElementById('emailValidation').addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const status = document.getElementById('emailStatus');
+            if (this.value === '') {
+                this.classList.remove('invalid-input', 'valid-input');
+                status.textContent = 'Enter a valid email';
+            } else if (emailRegex.test(this.value)) {
+                this.classList.remove('invalid-input');
+                this.classList.add('valid-input');
+                status.textContent = '✓ Valid email';
+                status.style.color = '#51cf66';
+            } else {
+                this.classList.remove('valid-input');
+                this.classList.add('invalid-input');
+                status.textContent = '✗ Invalid email format';
+                status.style.color = '#ff6b6b';
+            }
+        });
+
+        // Task 10: Password Strength
+        document.getElementById('passwordStrength').addEventListener('input', function() {
+            const password = this.value;
+            const strengthBar = document.getElementById('strengthBar');
+            const strengthText = document.getElementById('strengthText');
+
+            let strength = 0;
+            if (password.length >= 6) strength++;
+            if (password.length >= 10) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+            strengthBar.className = 'password-strength';
+            if (password.length === 0) {
+                strengthText.textContent = 'Enter password to check strength';
+            } else if (strength <= 2) {
+                strengthBar.classList.add('strength-weak');
+                strengthText.textContent = 'Weak password';
+            } else if (strength <= 3) {
+                strengthBar.classList.add('strength-medium');
+                strengthText.textContent = 'Medium password';
+            } else {
+                strengthBar.classList.add('strength-strong');
+                strengthText.textContent = 'Strong password';
+            }
+        });
+
+        // Task 11: Counter Every Second
+        let counterValue = 0;
+        let counterInterval;
+        document.getElementById('startCounter').addEventListener('click', function() {
+            if (!counterInterval) {
+                counterInterval = setInterval(() => {
+                    counterValue++;
+                    document.getElementById('counter').textContent = counterValue;
+                }, 1000);
+            }
+        });
+        document.getElementById('stopCounter').addEventListener('click', function() {
+            clearInterval(counterInterval);
+            counterInterval = null;
+        });
+        document.getElementById('resetCounter').addEventListener('click', function() {
+            clearInterval(counterInterval);
+            counterInterval = null;
+            counterValue = 0;
+            document.getElementById('counter').textContent = 0;
+        });
+
+        // Task 12: Live Clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.toLocaleTimeString();
+            document.getElementById('liveClock').textContent = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Task 13: Text Color Based on Length
+        document.getElementById('colorLengthInput').addEventListener('input', function() {
+            const output = document.getElementById('colorLengthOutput');
+            const length = this.value.length;
+            const hue = (length * 20) % 360;
+            output.style.color = `hsl(${hue}, 70%, 60%)`;
+            output.textContent = `Length: ${length} - Color changes!`;
+        });
+
+        // Task 14: Live Word Count
+        document.getElementById('wordCountTextarea').addEventListener('input', function() {
+            const words = this.value.trim().split(/\s+/).filter(word => word.length > 0);
+            document.getElementById('wordCount').textContent = words.length;
+        });
+
+        // Task 15: Caps Lock Warning
+        document.getElementById('capsLockInput').addEventListener('keyup', function(e) {
+            const warning = document.getElementById('capsLockWarning');
+            warning.style.display = e.getModifierState('CapsLock') ? 'block' : 'none';
+        });
+
+        // Task 16: Auto Uppercase
+        document.getElementById('uppercaseInput').addEventListener('input', function() {
+            const start = this.selectionStart;
+            this.value = this.value.toUpperCase();
+            this.setSelectionRange(start, start);
+        });
+
+        // Task 17: Helper Text on Focus
+        const helperInput = document.getElementById('helperInput');
+        const helperText = document.getElementById('helperText');
+        helperInput.addEventListener('focus', () => helperText.style.display = 'block');
+        helperInput.addEventListener('blur', () => helperText.style.display = 'none');
+
+        // Task 18: Range Slider Value
+        document.getElementById('rangeSlider').addEventListener('input', function() {
+            document.getElementById('sliderValue').textContent = this.value;
+        });
+
+        // Task 19: Button Style While Pressed
+        const pressButton = document.getElementById('pressButton');
+        const pressStatus = document.getElementById('pressStatus');
+        pressButton.addEventListener('mousedown', function() {
+            this.classList.add('pressed');
+            pressStatus.textContent = 'Button is pressed!';
+        });
+        pressButton.addEventListener('mouseup', function() {
+            this.classList.remove('pressed');
+            pressStatus.textContent = 'Button released';
+        });
+        pressButton.addEventListener('mouseleave', function() {
+            this.classList.remove('pressed');
+            pressStatus.textContent = 'Button not pressed';
+        });
+
+        // Task 20: Loading Message
+        document.getElementById('processBtn').addEventListener('click', function() {
+            const loading = document.getElementById('loadingMessage');
+            const result = document.getElementById('processResult');
+            const input = document.getElementById('loadingInput').value;
+
+            loading.style.display = 'block';
+            result.textContent = '';
+
+            setTimeout(() => {
+                loading.style.display = 'none';
+                result.textContent = `Processed: "${input}"`;
+            }, 2000);
+        });
+
+        // Task 21: Success Message on Valid Input
+        document.getElementById('successInput').addEventListener('input', function() {
+            const success = document.getElementById('successMessage');
+            if (this.value.length >= 5) {
+                success.style.display = 'block';
+                this.classList.add('valid-input');
+            } else {
+                success.style.display = 'none';
+                this.classList.remove('valid-input');
+            }
+        });
+
+        // Task 22: Highlight Matching Text
+        const originalContent = 'Apple, Banana, Cherry, Date, Elderberry, Fig, Grape';
+        document.getElementById('searchHighlight').addEventListener('input', function() {
+            const searchTerm = this.value;
+            const content = document.getElementById('searchContent');
+
+            if (searchTerm === '') {
+                content.textContent = originalContent;
+            } else {
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                content.innerHTML = originalContent.replace(regex, '<span class="highlight">$1</span>');
+            }
+        });
+
+        // Task 23: Disable Button on Limit
+        document.getElementById('limitInput').addEventListener('input', function() {
+            const count = this.value.length;
+            document.getElementById('limitCount').textContent = count;
+            document.getElementById('limitButton').disabled = count > 20;
+        });
+
+        // Task 24: Dynamic Page Title
+        document.getElementById('titleInput').addEventListener('input', function() {
+            document.title = this.value || '50 JavaScript Tasks';
+        });
+
+        // Task 25: Message When User Stops Typing
+        let typingTimeout;
+        document.getElementById('stopTypingInput').addEventListener('input', function() {
+            const status = document.getElementById('typingStatus');
+            status.textContent = 'User is typing...';
+
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                status.textContent = 'User stopped typing';
+            }, 1000);
+        });
+
+        // Task 26: Live Form Validation
+        const validateInputs = ['validateName', 'validateEmail', 'validatePassword'];
+        validateInputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', validateForm);
+        });
+
+        function validateForm() {
+            const name = document.getElementById('validateName').value;
+            const email = document.getElementById('validateEmail').value;
+            const password = document.getElementById('validatePassword').value;
+            const status = document.getElementById('formValidationStatus');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const isValid = name.length >= 3 && emailRegex.test(email) && password.length >= 6;
+
+            if (isValid) {
+                status.textContent = '✓ All fields are valid!';
+                status.style.color = '#51cf66';
+            } else {
+                let errors = [];
+                if (name.length < 3) errors.push('Name too short');
+                if (!emailRegex.test(email)) errors.push('Invalid email');
+                if (password.length < 6) errors.push('Password too short');
+                status.textContent = errors.join(', ');
+                status.style.color = '#ff6b6b';
+            }
+        }
+
+        // Task 27: Image Preview Before Upload
+        document.getElementById('imageUpload').addEventListener('change', function() {
+            const file = this.files[0];
+            const preview = document.getElementById('imagePreview');
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Task 28: Filter List Dynamically
+        document.getElementById('filterInput').addEventListener('input', function() {
+            const filter = this.value.toLowerCase();
+            const items = document.querySelectorAll('#filterList .list-item');
+
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                item.style.display = text.includes(filter) ? 'block' : 'none';
+            });
+        });
+
+        // Task 29: Auto Save While Typing
+        let autoSaveTimeout;
+        document.getElementById('autoSaveInput').addEventListener('input', function() {
+            const status = document.getElementById('autoSaveStatus');
+            status.textContent = 'Saving...';
+
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(() => {
+                localStorage.setItem('autoSaveData', this.value);
+                status.textContent = 'Saved automatically!';
+            }, 500);
+        });
+
+        // Task 30: Restore Saved Values
+        const persistInput = document.getElementById('persistInput');
+        const savedValue = localStorage.getItem('persistData');
+        if (savedValue) persistInput.value = savedValue;
+        persistInput.addEventListener('input', function() {
+            localStorage.setItem('persistData', this.value);
+        });
+
+        // Task 31: Online/Offline Status
+        function updateOnlineStatus() {
+            const statusEl = document.getElementById('onlineStatus');
+            const indicator = statusEl.querySelector('.status-indicator');
+
+            if (navigator.onLine) {
+                indicator.className = 'status-indicator online';
+                statusEl.innerHTML = '<span class="status-indicator online"></span>Online';
+            } else {
+                indicator.className = 'status-indicator offline';
+                statusEl.innerHTML = '<span class="status-indicator offline"></span>Offline';
+            }
+        }
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+
+        // Task 32: Checkbox UI Update
+        const checkboxes = document.querySelectorAll('#darkModeCheck, #notifyCheck, #soundCheck');
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateCheckboxStatus);
+        });
+
+        function updateCheckboxStatus() {
+            const selected = [];
+            if (document.getElementById('darkModeCheck').checked) selected.push('Dark Mode');
+            if (document.getElementById('notifyCheck').checked) selected.push('Notifications');
+            if (document.getElementById('soundCheck').checked) selected.push('Sound');
+
+            document.getElementById('checkboxStatus').textContent =
+                selected.length > 0 ? 'Enabled: ' + selected.join(', ') : 'No options selected';
+        }
+
+        // Task 33: Confirmation When All Valid
+        const confirmInputs = ['confirmName', 'confirmEmail', 'confirmPhone'];
+        confirmInputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', checkConfirmation);
+        });
+
+        function checkConfirmation() {
+            const name = document.getElementById('confirmName').value;
+            const email = document.getElementById('confirmEmail').value;
+            const phone = document.getElementById('confirmPhone').value;
+            const status = document.getElementById('confirmStatus');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phoneRegex = /^\d{10}$/;
+
+            if (name.length >= 2 && emailRegex.test(email) && phoneRegex.test(phone)) {
+                status.textContent = '✓ All fields are valid! Ready to submit.';
+                status.style.color = '#51cf66';
+            } else {
+                status.textContent = 'Fill all fields correctly';
+                status.style.color = '#ff6b6b';
+            }
+        }
+
+        // Task 34: Time Spent on Page
+        let timeSpent = 0;
+        setInterval(() => {
+            timeSpent++;
+            document.getElementById('timeSpent').textContent = timeSpent;
+        }, 1000);
+
+        // Task 35: Typing Speed
+        let typingStartTime = null;
+        let typingChars = 0;
+        document.getElementById('typingSpeedInput').addEventListener('input', function() {
+            if (!typingStartTime) {
+                typingStartTime = Date.now();
+            }
+            typingChars = this.value.length;
+            const elapsed = (Date.now() - typingStartTime) / 1000;
+            const speed = elapsed > 0 ? (typingChars / elapsed).toFixed(1) : 0;
+            document.getElementById('typingSpeed').textContent = speed;
+        });
+
+        // Task 36: Window Size Display
+        function updateWindowSize() {
+            document.getElementById('windowSize').textContent =
+                `Width: ${window.innerWidth}px, Height: ${window.innerHeight}px`;
+        }
+        window.addEventListener('resize', updateWindowSize);
+        updateWindowSize();
+
+        // Task 37: Scroll Percentage
+        window.addEventListener('scroll', function() {
+            const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = scrollHeight > 0 ? Math.round((window.scrollY / scrollHeight) * 100) : 0;
+            document.getElementById('scrollPercentage').textContent = `Scroll: ${scrollPercent}%`;
+        });
+
+        // Task 38: Highlight Active Section on Scroll
+        const scrollSections = document.querySelectorAll('.scroll-section');
+        window.addEventListener('scroll', function() {
+            scrollSections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= window.innerHeight / 2) {
+                    scrollSections.forEach(s => s.classList.remove('active-section'));
+                    section.classList.add('active-section');
+                }
+            });
+        });
+
+        // Task 39: Disable Fields Based on Selection
+        document.getElementById('contactMethod').addEventListener('change', function() {
+            const emailField = document.getElementById('contactEmail');
+            const phoneField = document.getElementById('contactPhone');
+
+            emailField.disabled = true;
+            phoneField.disabled = true;
+
+            if (this.value === 'email' || this.value === 'both') {
+                emailField.disabled = false;
+            }
+            if (this.value === 'phone' || this.value === 'both') {
+                phoneField.disabled = false;
+            }
+        });
+
+        // Task 40: Tooltip on Hover
+        const tooltipContainers = document.querySelectorAll('.tooltip-container');
+        tooltipContainers.forEach(container => {
+            const tooltip = container.querySelector('.tooltip');
+            container.addEventListener('mouseenter', () => tooltip.style.display = 'block');
+            container.addEventListener('mouseleave', () => tooltip.style.display = 'none');
+        });
+
+        // Task 41: Update Multiple Elements
+        document.getElementById('multiUpdateInput').addEventListener('input', function() {
+            const value = this.value;
+            document.getElementById('multiText').textContent = value || '-';
+            document.getElementById('multiLength').textContent = value.length;
+            document.getElementById('multiUpper').textContent = value.toUpperCase() || '-';
+            document.getElementById('multiReverse').textContent = value.split('').reverse().join('') || '-';
+        });
+
+        // Task 42: Countdown Timer
+        let countdownInterval;
+        document.getElementById('startCountdown').addEventListener('click', function() {
+            clearInterval(countdownInterval);
+            let minutes = parseInt(document.getElementById('countdownMinutes').value) || 1;
+            let seconds = minutes * 60;
+
+            countdownInterval = setInterval(() => {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                document.getElementById('countdownDisplay').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (seconds <= 0) {
+                    clearInterval(countdownInterval);
+                    document.getElementById('countdownDisplay').textContent = 'Time Up!';
+                }
+                seconds--;
+            }, 1000);
+        });
+
+        // Task 43: Dynamic Suggestions
+        const fruits = ['Apple', 'Apricot', 'Avocado', 'Banana', 'Blueberry', 'Cherry', 'Coconut', 'Date', 'Dragon Fruit', 'Elderberry', 'Fig', 'Grape', 'Guava', 'Kiwi', 'Lemon', 'Lime', 'Mango', 'Orange', 'Papaya', 'Peach', 'Pear', 'Pineapple', 'Plum', 'Raspberry', 'Strawberry', 'Watermelon'];
+
+        document.getElementById('suggestionInput').addEventListener('input', function() {
+            const value = this.value.toLowerCase();
+            const suggestionList = document.getElementById('suggestionList');
+
+            if (value === '') {
+                suggestionList.style.display = 'none';
+                return;
+            }
+
+            const matches = fruits.filter(fruit => fruit.toLowerCase().includes(value));
+
+            if (matches.length > 0) {
+                suggestionList.innerHTML = matches.map(fruit =>
+                    `<div class="suggestion-item">${fruit}</div>`
+                ).join('');
+                suggestionList.style.display = 'block';
+
+                suggestionList.querySelectorAll('.suggestion-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        document.getElementById('suggestionInput').value = this.textContent;
+                        suggestionList.style.display = 'none';
+                    });
+                });
+            } else {
+                suggestionList.style.display = 'none';
+            }
+        });
+
+        // Task 44: Highlight Invalid Inputs Instantly
+        document.getElementById('instantName').addEventListener('input', function() {
+            this.classList.toggle('invalid-input', !/^[a-zA-Z\s]*$/.test(this.value) && this.value !== '');
+            this.classList.toggle('valid-input', /^[a-zA-Z\s]+$/.test(this.value));
+        });
+        document.getElementById('instantAge').addEventListener('input', function() {
+            this.classList.toggle('invalid-input', !/^\d*$/.test(this.value) && this.value !== '');
+            this.classList.toggle('valid-input', /^\d+$/.test(this.value));
+        });
+        document.getElementById('instantZip').addEventListener('input', function() {
+            this.classList.toggle('invalid-input', !/^\d{0,5}$/.test(this.value) && this.value !== '');
+            this.classList.toggle('valid-input', /^\d{5}$/.test(this.value));
+        });
+
+        // Task 45: Real-Time Calculator
+        const calcInputs = ['calcNum1', 'calcNum2', 'calcOperator'];
+        calcInputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', calculate);
+            document.getElementById(id).addEventListener('change', calculate);
+        });
+
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('calcNum1').value) || 0;
+            const num2 = parseFloat(document.getElementById('calcNum2').value) || 0;
+            const operator = document.getElementById('calcOperator').value;
+            let result;
+
+            switch(operator) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : 'Error'; break;
+            }
+
+            document.getElementById('calcResult').textContent =
+                typeof result === 'number' ? result.toFixed(2) : result;
+        }
+
+        // Task 46: Lock Submit While Processing
+        document.getElementById('lockSubmitBtn').addEventListener('click', function() {
+            const btn = this;
+            const status = document.getElementById('lockStatus');
+
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+            status.textContent = 'Please wait...';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = 'Submit';
+                status.textContent = 'Submitted successfully!';
+            }, 3000);
+        });
+
+        // Task 47: Last Activity Time
+        let lastActivityTime = new Date();
+        function updateLastActivity() {
+            lastActivityTime = new Date();
+            document.getElementById('lastActivity').textContent = 'Just now';
+        }
+
+        setInterval(() => {
+            const seconds = Math.floor((new Date() - lastActivityTime) / 1000);
+            if (seconds >= 60) {
+                document.getElementById('lastActivity').textContent = `${Math.floor(seconds / 60)} min ago`;
+            } else if (seconds >= 5) {
+                document.getElementById('lastActivity').textContent = `${seconds} sec ago`;
+            }
+        }, 1000);
+
+        document.addEventListener('mousemove', updateLastActivity);
+        document.addEventListener('keypress', updateLastActivity);
+        document.addEventListener('click', updateLastActivity);
+
+        // Task 48: Tab Visibility Change
+        document.addEventListener('visibilitychange', function() {
+            document.getElementById('tabStatus').textContent =
+                document.hidden ? 'Tab is hidden' : 'Tab is visible';
+        });
+
+        // Task 49: Unsaved Data Warning
+        let hasUnsavedData = false;
+        document.getElementById('unsavedInput').addEventListener('input', function() {
+            hasUnsavedData = this.value.length > 0;
+            document.getElementById('unsavedStatus').textContent =
+                hasUnsavedData ? '⚠️ You have unsaved changes!' : 'No unsaved changes';
+        });
+
+        window.addEventListener('beforeunload', function(e) {
+            if (hasUnsavedData) {
+                e.preventDefault();
+                e.returnValue = '';
+            }
+        });
+
+        // Task 50: Theme Changer
+        document.getElementById('themeSelector').addEventListener('change', function() {
+            const preview = document.getElementById('themePreview');
+            const themes = {
+                default: { bg: 'rgba(0, 217, 255, 0.1)', color: '#00d9ff', text: 'Default Theme' },
+                warm: { bg: 'rgba(255, 107, 107, 0.2)', color: '#ff6b6b', text: 'Warm Theme' },
+                cool: { bg: 'rgba(81, 207, 102, 0.2)', color: '#51cf66', text: 'Cool Theme' },
+                nature: { bg: 'rgba(139, 195, 74, 0.2)', color: '#8bc34a', text: 'Nature Theme' }
+            };
+
+            const theme = themes[this.value];
+            preview.style.background = theme.bg;
+            preview.style.color = theme.color;
+            preview.style.borderColor = theme.color;
+            preview.textContent = theme.text;
+        });
+    </script>
+</body>
+</html>
